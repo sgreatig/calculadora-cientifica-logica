@@ -18,6 +18,7 @@ def _preprocesar_cientifica(expresion: str) -> str:
     expr = expresion.strip()
     expr = expr.replace("^", "**").replace("µ", "u")
     expr = expr.replace("×", "*").replace("÷", "/")
+    expr = re.sub(r'(\d+(?:\.\d+)?|\))%(?!\s*(?:\d|\.|\(|[A-Za-z_]))', r'(\1/100)', expr)
     expr = expr.replace("π", "pi")
     expr = expr.replace("sin⁻¹", "asin").replace("cos⁻¹", "acos").replace("tan⁻¹", "atan")
     expr = expr.replace("R→P(", "rect_a_polar(").replace("P→R(", "polar_a_rect(")
